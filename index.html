@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Electrónica & Gadgets – Catálogo y CRUD</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="wrap topbar-inner" aria-label="Navegación principal">
+          <a href="#" class="brand-mark brand-nav" aria-label="Inicio">E</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" type="button">
+        ☰ Menu
+      </button>
+      <div id="primary-nav" class="mini-nav">
+        <a href="#" class="mini-link">Productos</a>
+        <a href="#" class="mini-link">Ofertas</a>
+        <a href="#" class="mini-link">Soporte</a>
+        <a href="#" class="mini-link">Envíos</a>
+        <a href="#" class="mini-link">Garantía</a>
+        <a href="#" class="mini-link">Contacto</a>
+        <div class="mini-actions">
+          <a href="#" class="mini-chip">Login</a>
+          <a href="#" class="mini-chip">Registrar</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="title">Electrónica &amp; Gadgets</h1>
+      <p class="subtitle">Catálogo y gestión sencilla de productos</p>
+    </div>
+  </section>
+  <main>
+    <div class="wrap">
+      <section class="block" aria-labelledby="crud-heading">
+        <h2 id="crud-heading" class="sr-only">Gestión de categorías y productos</h2>
+        <div class="block-grid2">
+          <article class="card" aria-labelledby="card-categorias-title">
+            <h3 class="card-title" id="card-categorias-title">Categorías</h3>
+            <form id="formCategoria" class="form-inline" autocomplete="off">
+              <label for="catNombre">Nombre</label>
+              <input id="catNombre" name="catNombre" type="text"
+                     placeholder="Audio, Gaming, Smart Home..." />
+              <button type="submit" class="btn btn-primary">Agregar</button>
+            </form>
+            <div class="line" role="separator" aria-hidden="true"></div>
+            <div class="row-actions">
+              <select id="catLista" aria-label="Lista de categorías"></select>
+              <button id="btnCatActualizar" class="btn btn-light" type="button">Actualizar</button>
+              <button id="btnCatBorrar" class="btn btn-danger" type="button">Borrar</button>
+            </div>
+          </article>
+          <article class="card" aria-labelledby="card-productos-title">
+            <h3 class="card-title" id="card-productos-title">Productos</h3>
+            <form id="formProducto" class="form-grid" autocomplete="off">
+              <label for="prodNombre">Nombre</label>
+              <input id="prodNombre" name="prodNombre" type="text"
+                     placeholder="Auriculares BT, Teclado mecánico..." />
+              <label for="prodPrecio">Precio</label>
+              <input id="prodPrecio" name="prodPrecio" type="number" min="0" step="0.01"
+                     placeholder="50.00" inputmode="decimal" />
+              <label for="prodCategoria">Categoría</label>
+              <select id="prodCategoria" aria-label="Categoría del producto"></select>
+              <button type="submit" class="btn btn-primary span-2">Agregar</button>
+            </form>
+          </article>
+        </div>
+      </section>
+      <section class="block" aria-labelledby="listado-heading">
+        <h2 id="listado-heading" class="sr-only">Listado de productos</h2>
+        <article class="card table-wrap">
+          <div class="table-title">Listado</div>
+          <div class="table-scroll">
+            <table id="tablaProductos">
+              <thead>
+                <tr>
+                  <th style="width:42%;">Nombre</th>
+                  <th style="width:18%;">Precio</th>
+                  <th style="width:22%;">Categoría</th>
+                  <th style="width:18%;">Acciones</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+      <section class="block" aria-labelledby="beneficios-heading">
+        <header class="section-head">
+          <h2 class="heading" id="beneficios-heading">Beneficios</h2>
+          <p class="subheading">Compra segura y entregas rápidas</p>
+        </header>
+        <div class="list-cards">
+          <article class="list-item">
+            <div class="icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="i" aria-hidden="true" focusable="false">
+                <path d="M12 3 4 6v6c0 5 4 7.5 8 9 4-1.5 8-4 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="list-body">
+              <h4>Garantía real</h4>
+              <p>Todos los gadgets cuentan con garantía y soporte técnico.</p>
+              <button class="btn btn-light-sm" type="button">Ver detalles</button>
+            </div>
+          </article>
+          <article class="list-item">
+            <div class="icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="i" aria-hidden="true" focusable="false">
+                <path d="M3 7.5 12 3l9 4.5-9 4.5L3 7.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M21 7.5v9L12 21l-9-4.5v-9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M12 12v9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <div class="list-body">
+              <h4>Envíos a todo el país</h4>
+              <p>Entregas rápidas con seguimiento en línea.</p>
+              <button class="btn btn-light-sm" type="button">Calcular envío</button>
+            </div>
+          </article>
+          <article class="list-item">
+            <div class="icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="i" aria-hidden="true" focusable="false">
+                <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="list-body">
+              <h4>Ofertas semanales</h4>
+              <p>Promociones en audio, gaming y smart home.</p>
+              <button class="btn btn-light-sm" type="button">Ver ofertas</button>
+            </div>
+          </article>
+        </div>
+      </section>    
+      <section class="block" aria-labelledby="colecciones-heading">
+        <header class="section-head">
+          <h2 class="heading" id="colecciones-heading">Colecciones</h2>
+          <p class="subheading">Explora por categorías destacadas</p>
+        </header>
+        <div class="grid-six">
+          <article class="tile">
+            <div class="tile-img" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="i-lg" aria-hidden="true" focusable="false">
+                <path d="M6 9v6M18 9v6M12 5v14" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <div class="tile-body"><h4>Audio</h4><p>Auriculares, speakers y sonido envolvente.</p></div>
+          </article>
+          <article class="tile">
+            <div class="tile-img" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="i-lg" aria-hidden="true" focusable="false">
+                <path d="M7 14h10a4 4 0 1 0-3.5-6h-3A4 4 0 1 0 7 14Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M8 12h2M9 11v2M15.5 11h.01M17.5 13h.01" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <div class="tile-body"><h4>Gaming</h4><p>Teclados, mouse, sillas y accesorios pro.</p></div>
+          </article>
+          <article class="tile">
+            <div class="tile-img" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="i-lg" aria-hidden="true" focusable="false">
+                <path d="M3 12 12 4l9 8" stroke="currentColor" stroke-width="1.6" fill="none"/>
+                <path d="M5 10v10h14V10" stroke="currentColor" stroke-width="1.6" fill="none"/>
+                <path d="M10 14h4v6h-4z" stroke="currentColor" stroke-width="1.6" fill="none"/>
+              </svg>
+            </div>
+            <div class="tile-body"><h4>Casa Inteligente</h4><p>Iluminación, enchufes y asistentes.</p></div>
+          </article>
+          <article class="tile">
+            <div class="tile-img" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="i-lg" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M12 9v4l2 2" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <div class="tile-body"><h4>Relojes</h4><p>Smartwatches y pulseras deportivas.</p></div>
+          </article>
+          <article class="tile">
+            <div class="tile-img" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="i-lg" aria-hidden="true" focusable="false">
+                <rect x="3" y="7" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M19 10v4" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <div class="tile-body"><h4>Power</h4><p>Power banks y cargadores rápidos.</p></div>
+          </article>
+          <article class="tile">
+            <div class="tile-img" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="i-lg" aria-hidden="true" focusable="false">
+                <path d="M5 12h4M15 12h4M9 12a3 3 0 0 0 6 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+              </svg>
+            </div>
+            <div class="tile-body"><h4>Accesorios</h4><p>Cables, hubs y soportes.</p></div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-left">
+        <div class="brand-mark" aria-hidden="true">E</div>
+       <div class="socials">
+        <a href="#" aria-label="X (Twitter)"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+        <a href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+        <a href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="fcol">
+          <h5>Compra</h5>
+          <ul>
+            <li>Cómo comprar</li><li>Métodos de pago</li><li>Cupones</li>
+            <li>Envíos</li><li>Cambios y devoluciones</li>
+            <li>Garantía</li><li>FAQs</li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h5>Categorías</h5>
+          <ul>
+            <li>Audio</li><li>Gaming</li><li>Smart Home</li>
+            <li>Wearables</li><li>Power</li><li>Accesorios</li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h5>Soporte</h5>
+          <ul>
+            <li>Centro de ayuda</li><li>Rastrear pedido</li><li>Contactar</li>
+            <li>Política de datos</li><li>Términos</li><li>Marcas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+  <script>
+    const btn = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('primary-nav');
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+</body>
+</html>
